@@ -9,6 +9,7 @@ scenes (agent should escalate WARN -> DRIFT).
 Writes drift_demo.csv for the app's monitoring dashboard later.
 """
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -62,6 +63,8 @@ def main():
                       for s in calib_scenes for b in src.iter_scene(s)])
     warn, drift = agent.calibrate(calib)
     print(f"Calibrated: WARN >= {warn:.2f}, DRIFT >= {drift:.2f}\n")
+    Path("drift_thresholds.json").write_text(
+        json.dumps({"warn": warn, "drift": drift}), encoding="utf-8")
 
     # ---- stream: control day (should stay OK), then night (shift) --------
     stream = [("day", s) for s in control_scenes] + \
