@@ -1,0 +1,9 @@
+data/
+*.png
+__pycache__/
+*.pyc
+.venv/
+runs/
+models/
+*.onnx
+*.pt
