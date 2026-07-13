@@ -19,7 +19,7 @@ ultralytics>=8.2          # YOLOv8 family, ONNX export built in
 
 # --- Edge optimization / inference ---
 onnx>=1.16
-onnxruntime-gpu>=1.18     # CUDA 12 execution provider
+onnxruntime-gpu==1.22.0   # CUDA 12 build; must match torch cu121 (CUDA 13 builds fail on Windows)
 onnxslim>=0.1.31          # graph simplification before quantization
 
 # --- VLM reasoning path ---
