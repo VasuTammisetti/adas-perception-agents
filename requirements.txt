@@ -38,3 +38,6 @@ plotly>=5.20
 # --- Dev quality ---
 ruff>=0.5
 pytest>=8.0
+langgraph>=0.2
+langchain-core>=0.3
+langchain-groq>=0.2
