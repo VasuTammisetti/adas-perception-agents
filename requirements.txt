@@ -1,0 +1,40 @@
+# ADAS showcase project — Windows / RTX 2070 (Turing) / CUDA 12.x / Python 3.11
+# NOTE: install torch FIRST, separately, before this file:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# Then: pip install -r requirements.txt
+
+# --- Core numerics (numpy<2 required by nuscenes-devkit) ---
+numpy<2.0
+scipy>=1.11
+pandas>=2.0
+
+# --- Dataset: nuScenes ---
+nuscenes-devkit>=1.1.11
+pyquaternion>=0.9.9
+
+# --- Vision / perception ---
+opencv-python>=4.9
+pillow>=10.0
+ultralytics>=8.2          # YOLOv8 family, ONNX export built in
+
+# --- Edge optimization / inference ---
+onnx>=1.16
+onnxruntime-gpu>=1.18     # CUDA 12 execution provider
+onnxslim>=0.1.31          # graph simplification before quantization
+
+# --- VLM reasoning path ---
+transformers>=4.44
+accelerate>=0.33
+einops>=0.8               # required by Moondream
+
+# --- Drift monitoring ---
+evidently==0.4.33         # pinned: 0.5+ changed the Report API significantly
+scikit-learn>=1.4
+
+# --- Demo app ---
+streamlit>=1.36
+plotly>=5.20
+
+# --- Dev quality ---
+ruff>=0.5
+pytest>=8.0
