@@ -41,6 +41,17 @@ def load_meta():
     return json.loads((BASE / "metadata.json").read_text(encoding="utf-8"))
 
 
+def show_bgr(slot, canvas_bgr, max_w: int = 960) -> None:
+    """Stream a BGR frame to the browser efficiently: cap width and send
+    JPEG instead of PNG - the difference between ~50KB and ~2MB per frame
+    on cloud deployments."""
+    h, w = canvas_bgr.shape[:2]
+    if w > max_w:
+        canvas_bgr = cv2.resize(canvas_bgr, (max_w, int(h * max_w / w)))
+    slot.image(cv2.cvtColor(canvas_bgr, cv2.COLOR_BGR2RGB),
+               width="stretch", output_format="JPEG")
+
+
 def render_drift_results(res: dict, scene_label: str) -> None:
     """Chart + verdict + incident report for a video drift run."""
     ddf = pd.DataFrame(res["rows"])
@@ -316,11 +327,8 @@ with tab_try:
                                         dets = det.detect(img)
                                         emb = embedder.embed(img)
                                         ms = (time.perf_counter() - t0) * 1e3
-                                        frame_slot.image(
-                                            cv2.cvtColor(
-                                                draw_detections(img, dets),
-                                                cv2.COLOR_BGR2RGB),
-                                            width="stretch")
+                                        show_bgr(frame_slot,
+                                                 draw_detections(img, dets))
                                         proc += 1
                                         if proc <= REF_N:
                                             ref_e.append(emb)
@@ -437,10 +445,7 @@ with tab_try:
                             t0 = time.perf_counter()
                             dets = det.detect(img)
                             ms = (time.perf_counter() - t0) * 1000
-                            frame_slot.image(
-                                cv2.cvtColor(draw_detections(img, dets),
-                                             cv2.COLOR_BGR2RGB),
-                                width="stretch")
+                            show_bgr(frame_slot, draw_detections(img, dets))
                             stats_slot.caption(
                                 f"{len(dets)} detections | "
                                 f"{ms:.0f} ms inference | "
