@@ -7,3 +7,6 @@ runs/
 models/
 *.onnx
 *.pt
+!demo_assets/yolov8n_int8.onnxkeys
+*.key
+.env

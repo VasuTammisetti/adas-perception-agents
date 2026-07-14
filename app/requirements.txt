@@ -1,0 +1,8 @@
+streamlit>=1.36
+onnxruntime>=1.18
+opencv-python-headless>=4.9
+numpy<2.0
+pandas>=2.0
+plotly>=5.20
+torch>=2.3
+torchvision>=0.18

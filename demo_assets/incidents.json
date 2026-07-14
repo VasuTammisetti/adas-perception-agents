@@ -1,0 +1,15 @@
+[
+  {
+    "timestamp": "2026-07-13T16:08:34",
+    "agent": "fast_path",
+    "scene": "scene-1077",
+    "diagnosis": {
+      "cause": "night",
+      "confidence": 0.8,
+      "reasoning": "The scene notes indicate it is night, and the embedding PSI values are above the normal ceiling, which could be due to the reduced visibility at night. The confidence PSI is relatively low, which may also be a result of the night scene."
+    },
+    "action": "switch fast path to night-tuned variant; conf 0.35 -> 0.45",
+    "auto_applied": true,
+    "evidence": "Model under watch: fast_path\nScene: scene-1077\nScene notes: Night, big street, bus stop, high speed, construction vehicle\nFrames in trigger window: 41\nEmbedding PSI: min=3.39 max=6.02 (calibrated normal ceiling was the WARN threshold)\nConfidence PSI: 0.16\nDetections/frame: 1.4\nStates observed: ['DRIFT', 'OK', 'WARN']"
+  }
+]
